@@ -19,9 +19,11 @@ Todo list, in approximate priority order :
   * Required anyway for multithreading
 - Multi threaded compression (separate search / entropy)
 - Multi threaded decompression
-- Document format
+- Document format (block format & frame format)
 - ZSTD_compress*() should be able to accept maxDstSize < ZSTD_compressBound(srcSize), and nonetheless attempt to compress into this limited space, exiting with a "zero" when it cannot reach it.
   * It **must** also guarantee to not cross dstBuffer boundaries.
+- Provide API to reach Block compression/decompression level, bypassing Frame level
+  * Useful for applications which handle their own header format
 
 Secondary objectives : 
 - Zhuff : homepage should link to zstd

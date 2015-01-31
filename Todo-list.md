@@ -27,9 +27,8 @@ Todo list, in approximate priority order :
 
 Secondary objectives : 
 - Zhuff : homepage should link to zstd
-- zStd homepage on fastcompression ?
+- Zstd homepage on fastcompression ?
 - Packaging : include fse code within zstd source file ?
-- zstd, Zstd or zStd ?
 - Graphics within readme ?
 - Xp : single forward stream, for inplace decompression ?
   * Break format compatibility (or add one ?)

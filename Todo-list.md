@@ -2,10 +2,10 @@ Todo list, in approximate priority order :
 
 - Visual Directory
   * Prepared project file for people using Visual compiler
+- Compression : Match search & Encoding phases should be clearly separated into the API
 - Fullbench test : internal datagen, P0
   * Don't rely on external datagen (avoiding to created temporary files) : bring improvements directly within internal datagen
     + Subsidiary question : would it be better to have a single datagen code linked from all projects requiring it ?
-- Compression : Match search & Encoding phases should be clearly separated into the API
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse
 - Strengthen decoder against invalid input

@@ -24,6 +24,10 @@ Todo list, in approximate priority order :
   * It **must** also guarantee to not cross dstBuffer boundaries.
 - Provide API to reach Block compression/decompression level, bypassing Frame level
   * Useful for applications which handle their own header format
+- Addressing mode : 
+  * Straight : Done
+  * Dictionary : Todo
+  * Modulo 2^n : To be evaluated (only interesting if faster than dictionary, and without side effects)
 
 Secondary objectives : 
 - Zhuff : homepage should link to zstd

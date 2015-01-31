@@ -34,6 +34,8 @@ Secondary objectives :
 - Zstd homepage on fastcompression ?
 - Packaging : include fse code within zstd source file ?
 - Graphics within readme ?
+- Pre-configured entropy tables, for very short messages ?
+  * break block format
 - Xp : single forward stream, for inplace decompression ?
   * Break format compatibility (or add one ?)
 

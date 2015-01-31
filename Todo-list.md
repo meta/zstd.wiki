@@ -1,6 +1,6 @@
 Todo list, in approximate priority order : 
 
-- Visual Directory
+- Visual Studio Directory
   * Prepared project file for people using Visual compiler
 - Compression : Match search & Encoding phases should be clearly separated into the API
 - Fullbench test : internal datagen, P0

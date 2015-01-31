@@ -20,6 +20,8 @@ Todo list, in approximate priority order :
 - Multi threaded compression (separate search / entropy)
 - Multi threaded decompression
 - Document format
+- ZSTD_compress*() should be able to accept maxDstSize < ZSTD_compressBound(srcSize), and nonetheless attempt to compress into this limited space, exiting with a "zero" when it cannot reach it.
+  * It **must** also guarantee to not cross dstBuffer boundaries.
 
 Secondary objectives : 
 - Zhuff : homepage should link to zstd

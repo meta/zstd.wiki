@@ -31,8 +31,9 @@ Todo list, in approximate priority order :
 Secondary objectives : 
 - Zhuff : homepage should link to zstd
 - Zstd homepage on fastcompression ?
-- Packaging : include fse code within zstd source file ?
 - Graphics within readme ?
+- Packaging : include fse code within zstd source file ?
+- Memory access routines & types : separated into their own MEM package ? Eventually included into fse ?
 - Pre-configured entropy tables, for very short messages ?
   * break block format
 - Xp : single forward stream, for inplace decompression ?

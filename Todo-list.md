@@ -6,7 +6,7 @@ Todo list, in approximate priority order :
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse
 - Strengthen decoder against invalid input
-  * FSE already protected
+  * FSE already almost protected (readHeader would require another check)
   * https://github.com/Cyan4973/zstd/issues/11
 - Program to test different parameters and select one per cLevel
 - Program to test different parameters and select one per srcSize

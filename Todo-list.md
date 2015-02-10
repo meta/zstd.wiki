@@ -21,18 +21,22 @@ Todo list, in approximate priority order :
 - ZSTD_compress*() should be able to accept maxDstSize < ZSTD_compressBound(srcSize), and nonetheless attempt to compress into this limited space, exiting with a "zero" when it cannot reach it.
   * It **must** also guarantee to not cross dstBuffer boundaries.
 - Provide API to reach Block compression/decompression level, bypassing Frame level
-  * Useful for applications which handle their own header format
+  * Useful for applications which handle their own format
 - Addressing mode : 
   * Straight : Done
   * Dictionary : Todo
   * Modulo 2^n : To be evaluated (only interesting if faster than dictionary, and without side effects)
 
 Secondary objectives : 
-- Zhuff : homepage should link to zstd
-- Zstd homepage on fastcompression ?
+- Zstd Homepage : www.zstd.net
+  * on fastcompression
+  * linked from, and to, github homepage
+  * allows linking to multiple language versions (like lz4 google code homepage)
+  * and user list
+- Zhuff homepage should link to zstd and say it is now deprecated
 - Graphics within readme ?
-- Packaging : include fse code within zstd source file ?
-- Memory access routines & types : separated into their own MEM package ? Eventually included into fse ?
+- Packaging : include fse source directly within zstd source file ?
+- Memory access routines & types : separated into their own MEM package ?
 - Pre-configured entropy tables, for very short messages ?
   * break block format
 - Xp : single forward stream, for inplace decompression ?

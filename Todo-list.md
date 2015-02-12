@@ -1,8 +1,5 @@
 Todo list, in approximate priority order : 
 
-- Fullbench test : internal datagen, P0
-  * Don't rely on external datagen (avoiding to created temporary files) : bring improvements directly within internal datagen
-    + Subsidiary question : would it be better to have a single datagen code linked from all projects requiring it ?
 - ZSTD_decompressContinue : should be able to decode current compressed block without waiting for header from next compressed block
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse

@@ -8,8 +8,9 @@ Todo list, in approximate priority order :
   * https://github.com/Cyan4973/zstd/issues/11
 - Program to test different parameters and select one per cLevel
 - Program to test different parameters and select one per srcSize
-- More efficient header (using previous order)
-  * Break format compatibility
+- Headers more compact (warning : breaks format compatibility !)
+  * Use previous block statistics
+  * Pre-defined starting statistics for very small blocks (~4KB)
 - Decompression mode with intermediate memory => faster ?
   * Required anyway for multithreading
 - Multi threaded compression (separate search / entropy)

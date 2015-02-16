@@ -18,12 +18,15 @@ Todo list, in approximate priority order :
 - Document format (block format & frame format)
 - ZSTD_compress*() should be able to accept maxDstSize < ZSTD_compressBound(srcSize), and nonetheless attempt to compress into this limited space, exiting with a "zero" when it cannot reach it.
   * It **must** also guarantee to not cross dstBuffer boundaries.
+  * then optimize ZSTD_compressBound()
 - Provide API to reach Block compression/decompression level, bypassing Frame level
   * Useful for applications which handle their own format
 - Addressing mode : 
   * Straight : Done
   * Dictionary : Todo
   * Modulo 2^n : To be evaluated (only interesting if faster than dictionary, and without side effects)
+- Selectable block size
+  * break frame format
 
 Secondary objectives : 
 - Zstd Homepage : www.zstd.net

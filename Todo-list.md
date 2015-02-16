@@ -25,8 +25,9 @@ Todo list, in approximate priority order :
   * Straight : Done
   * Dictionary : Todo
   * Modulo 2^n : To be evaluated (only interesting if faster than dictionary, and without side effects)
-- Selectable block size
-  * break frame format
+- New frame format (note : breaking change !)
+  * Selectable block size
+  * Provide regenerated size in header for allocation purpose (https://github.com/Cyan4973/zstd/issues/17)
 
 Secondary objectives : 
 - Zstd Homepage : www.zstd.net

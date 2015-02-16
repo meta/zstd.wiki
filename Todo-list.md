@@ -29,7 +29,7 @@ Todo list, in approximate priority order :
   * Selectable block size
   * Provide regenerated size in header for allocation purpose (https://github.com/Cyan4973/zstd/issues/17)
 
-Secondary objectives : 
+### Secondary objectives : 
 - Zstd Homepage : www.zstd.net
   * on fastcompression
   * linked from, and to, github homepage

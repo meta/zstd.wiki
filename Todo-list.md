@@ -1,6 +1,5 @@
 Todo list, in approximate priority order : 
 
-- ZSTD_decompressContinue : should be able to decode current compressed block without waiting for header from next compressed block
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse
 - Strengthen decoder against invalid input

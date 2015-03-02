@@ -38,8 +38,6 @@ Todo list, in approximate priority order :
 - Graphics within readme ?
 - Packaging : include fse source directly within zstd source file ?
 - Memory access routines & types : separated into their own MEM package ?
-- Pre-configured entropy tables, for very short messages ?
-  * break block format
 - Xp : single forward stream, for inplace decompression ?
   * Break format compatibility (or add one ?)
 

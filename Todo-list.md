@@ -12,6 +12,8 @@ Todo list, in approximate priority order :
   * Pre-defined starting statistics for very small blocks (~4KB)
 - Decompression mode with intermediate memory => faster ?
   * Required anyway for multithreading
+- ZSTD should work on both little & big endian
+  * That's maybe already the case; should be tested on big endian system
 - Multi threaded compression (separate search / entropy)
 - Multi threaded decompression
 - Document format (block format & frame format)

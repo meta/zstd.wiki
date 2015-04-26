@@ -2,6 +2,9 @@ Todo list, in approximate priority order :
 
 - Validate big/little endianess compatibility
 - Validate strict-align compatibility
+- Inner seq compression loop : use index vs ptrs ? faster ? => bench
+- decompression, litPtr : wrong set place ?
+- save lastLLSize by using different no-overlap-copy rule/comparison ?
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse
 - Strengthen decoder against invalid input
@@ -25,6 +28,7 @@ Todo list, in approximate priority order :
 - Addressing mode : 
   * Straight : Done
   * Dictionary : Todo
+    + Decoder : can access "ext Dict" (not just "prefix")
   * Modulo 2^n : To be evaluated (only interesting if faster than dictionary, and without side effects)
 - New frame format (note : breaking change !)
   * Selectable block size

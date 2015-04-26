@@ -1,9 +1,9 @@
 Todo list, in approximate priority order : 
 
-- HC (High Compression) version
-  * start with a simple linked-list + greedy parse
 - Validate endianess compatibility
 - Validate strict-align compatibility
+- HC (High Compression) version
+  * start with a simple linked-list + greedy parse
 - Strengthen decoder against invalid input
   * FSE almost protected (readHeader would require another check)
   * https://github.com/Cyan4973/zstd/issues/11

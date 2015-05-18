@@ -7,6 +7,7 @@ Todo list, in approximate priority order :
 - save lastLLSize by using different no-overlap-copy rule/comparison ?
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse
+  * consider using zopfli's parser
 - Strengthen decoder against invalid input
   * FSE almost protected (readHeader would require another check)
   * https://github.com/Cyan4973/zstd/issues/11

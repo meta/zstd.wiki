@@ -47,3 +47,11 @@ Todo list, in approximate priority order :
 - Xp : single forward stream, for inplace decompression ?
   * Break format compatibility (or add one ?)
 
+#### Research
+- Check potential compression ratio on Literals using Huffman
+  * If equivalent / close enough, build an Huff0 competitor to FSE
+  * Do same exercise for Match Length (and LitLength for sanity)
+- Check "inline literals" (within same stream as sequences)
+  * Expectation : slower, because of branches
+  * If not : investigate "more than order 0" modeling
+- Check predictability of literal at match+1 (==olo?)

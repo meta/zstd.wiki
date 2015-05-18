@@ -50,7 +50,7 @@ Todo list, in approximate priority order :
 #### Research
 - Check potential compression ratio on Literals using Huffman
   * If equivalent / close enough, build an Huff0 competitor to FSE
-  * Do same exercise for Match Length (and LitLength for sanity)
+  * Do same exercise for other symbols (Match Length, LitLength, Offset Codes)
 - Check "inline literals" (within same stream as sequences)
   * Expectation : slower, because of branches
   * If not : investigate "more than order 0" modeling

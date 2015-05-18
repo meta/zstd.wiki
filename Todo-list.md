@@ -48,6 +48,7 @@ Todo list, in approximate priority order :
   * Break format compatibility (or add one ?)
 
 #### Research
+- FSE : reconsider storing data into starting state value
 - Check potential compression ratio on Literals using Huffman
   * If equivalent / close enough, build an Huff0 competitor to FSE
   * Do same exercise for other symbols (Match Length, LitLength, Offset Codes)

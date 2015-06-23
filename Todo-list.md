@@ -1,6 +1,5 @@
 Todo list, in approximate priority order : 
 
-- ZSTD_encodeByte() vs ZSTD_decodeSymbol() ? Strange. We'd better have symetric naming convention.
 - Validate big/little endianess compatibility
 - Validate strict-align compatibility
 - Inner seq compression loop : use index vs ptrs ? faster ? => bench

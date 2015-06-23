@@ -45,6 +45,7 @@ Todo list, in approximate priority order :
 - Zhuff homepage should link to zstd and say it is now deprecated
 - Graphics within readme ?
 - Packaging : include fse source directly within zstd source file ?
+  * beware linking errors if then both fse & zstd are present in the user program (namespace issue)
 - Memory access routines & types : separated into their own MEM package ?
 - Xp : single forward stream, for inplace decompression ?
   * Break format compatibility (or add one ?)

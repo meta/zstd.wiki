@@ -5,6 +5,7 @@ Todo list, in approximate priority order :
 - Inner seq compression loop : use index vs ptrs ? faster ? => bench
 - decompression, litPtr : wrong set place ?
 - save lastLLSize by using different no-overlap-copy rule/comparison ?
+  + or systematic, to avoid branching ?
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse
   * consider using zopfli's parser

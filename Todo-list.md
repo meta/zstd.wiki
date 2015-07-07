@@ -10,7 +10,6 @@ Todo list, in approximate priority order :
   * start with a simple linked-list + greedy parse
   * consider using zopfli's parser
 - Strengthen decoder against invalid input
-  * FSE almost protected (readHeader would require another check)
   * https://github.com/Cyan4973/zstd/issues/11
 - Program to test different parameters and select one per cLevel
 - Program to test different parameters and select one per srcSize

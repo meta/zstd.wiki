@@ -53,7 +53,7 @@ Todo list, in approximate priority order :
 - FSE : reconsider storing data into starting state value
 - Compare literal compression ratio with Huffman : done => http://encode.ru/threads/1890-Benchmarking-Entropy-Coders?p=44353&viewfull=1#post44353
   * Consider an Huff0 competitor to FSE for literal compression
-- Consider a new compression scheme for literals
+  * Consider a new compression scheme for literals
 - Check "inline literals" (within same stream as sequences)
   * Expectation : slower, because of branches
   * If not : investigate "more than order 0" modeling

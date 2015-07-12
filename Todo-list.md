@@ -1,7 +1,6 @@
 Todo list, in approximate priority order : 
 
 - Validate big/little endianess compatibility
-- Validate strict-align compatibility
 - Inner seq compression loop : use index vs ptrs ? faster ? => bench
 - decompression, litPtr : wrong set place ?
 - save lastLLSize by using different no-overlap-copy rule/comparison ?

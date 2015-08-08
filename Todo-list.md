@@ -1,9 +1,8 @@
 Todo list, in approximate priority order : 
 
 - Validate big/little endianess compatibility
-- decompression, litPtr : wrong set place ?
-- save lastLLSize by using different no-overlap-copy rule/comparison ?
-  + or systematic, to avoid branching ?
+- decompression : could branch out overlap management if litPtr known outside of dstBuffer
+- is lastLLSize needed if using different no-overlap-copy rule/comparison ?
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse
   * consider using zopfli's parser

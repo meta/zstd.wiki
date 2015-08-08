@@ -6,8 +6,6 @@ Todo list, in approximate priority order :
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse
   * consider using zopfli's parser
-- Strengthen decoder against invalid input
-  * https://github.com/Cyan4973/zstd/issues/11
 - Program to test different parameters and select one per cLevel
 - Program to test different parameters and select one per srcSize
 - Headers more compact (warning : breaks format compatibility !)
@@ -17,10 +15,7 @@ Todo list, in approximate priority order :
   * Required anyway for multithreading
 - Multi threaded compression (separate search / entropy)
 - Multi threaded decompression
-- Document format (block format & frame format)
-- ZSTD_compress*() should be able to accept maxDstSize < ZSTD_compressBound(srcSize), and nonetheless attempt to compress into this limited space, exiting with a "zero" when it cannot reach it.
-  * It **must** also guarantee to not cross dstBuffer boundaries.
-  * then optimize ZSTD_compressBound()
+- Optimize ZSTD_compressBound()
 - Provide API to reach Block compression/decompression level, bypassing Frame level
   * Useful for applications which handle their own format
 - Addressing mode : 
@@ -31,6 +26,7 @@ Todo list, in approximate priority order :
 - New frame format (note : breaking change !)
   * Selectable block size
   * Provide regenerated size in header for allocation purpose (https://github.com/Cyan4973/zstd/issues/17)
+- Document format (block format & frame format)
 
 ### Secondary objectives : 
 - Zstd Homepage : www.zstd.net

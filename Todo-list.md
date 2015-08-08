@@ -44,15 +44,13 @@ Todo list, in approximate priority order :
 - Packaging : include fse source directly within zstd source file ?
   * beware linking errors if then both fse & zstd are present in the user program (namespace issue)
 - Memory access routines & types : separated into their own MEM package ?
-- Xp : single forward stream, for inplace decompression ?
-  * Break format compatibility (or add one ?)
 
 #### Research
 - FSE : reconsider storing data into starting state value
-- Compare literal compression ratio with Huffman : done => http://encode.ru/threads/1890-Benchmarking-Entropy-Coders?p=44353&viewfull=1#post44353
-  * Consider an Huff0 competitor to FSE for literal compression
-  * Consider a new compression scheme for literals
+- Consider a stronger compression scheme for literals
 - Check "inline literals" (within same stream as sequences)
   * Expectation : slower, because of branches
-  * If not : investigate "more than order 0" modeling
+  * Requires to track multiple streams (Huff0 speed design)
+- Xp : single forward stream, for inplace decompression ?
+  * Break format compatibility (or add one ?)
 - Check predictability of literal at match+1 (==olo?)

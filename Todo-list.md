@@ -28,6 +28,7 @@ Todo list, in approximate priority order :
 - Document format (block format & frame format)
 
 ### Secondary objectives : 
+- Automatically detects `*.zst` files for decompression
 - Zstd Homepage : www.zstd.net
   * on fastcompression
   * linked from, and to, github homepage

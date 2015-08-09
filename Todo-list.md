@@ -26,6 +26,8 @@ Todo list, in approximate priority order :
   * Selectable block size
   * Provide regenerated size in header for allocation purpose (https://github.com/Cyan4973/zstd/issues/17)
 - Document format (block format & frame format)
+- Streaming interface
+- Dictionary builder
 
 ### Secondary objectives : 
 - Automatically detects `*.zst` files for decompression

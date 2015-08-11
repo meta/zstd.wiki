@@ -1,7 +1,5 @@
 Todo list, in approximate priority order : 
 
-- decompression : could branch out overlap management if litPtr known outside of dstBuffer
-- is lastLLSize needed if using different no-overlap-copy rule/comparison ?
 - HC (High Compression) version
   * start with a simple linked-list + greedy parse
   * consider using zopfli's parser

@@ -1,10 +1,6 @@
 Todo list, in approximate priority order : 
 
-- HC (High Compression) version
-  * start with a simple linked-list + greedy parse
-  * consider using zopfli's parser
-- Program to test different parameters and select one per cLevel
-- Program to test different parameters and select one per srcSize
+- WORKPLACE should have dynamic size, for small blocks
 - Headers more compact (warning : breaks format compatibility !)
   * Use previous block statistics
   * Pre-defined starting statistics for very small blocks (~4KB)
@@ -17,7 +13,7 @@ Todo list, in approximate priority order :
   * Useful for applications which handle their own format
 - Addressing mode : 
   * Straight : Done
-  * Dictionary : Todo
+  * Dictionary : Ongoing
     + Decoder : can access "ext Dict" (not just "prefix")
   * Modulo 2^n : To be evaluated (only interesting if faster than dictionary, and without side effects)
 - New frame format (note : breaking change !)

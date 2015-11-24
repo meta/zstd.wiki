@@ -1,6 +1,7 @@
 Todo list, in approximate priority order : 
 
 - WORKPLACE should have dynamic size, for small blocks
+- External Dictionary mode
 - Headers more compact (warning : breaks format compatibility !)
   * Use previous block statistics
   * Pre-defined starting statistics for very small blocks (~4KB)

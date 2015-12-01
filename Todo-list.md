@@ -1,28 +1,21 @@
 Todo list, in approximate priority order : 
 
 - WORKPLACE should have dynamic size, for small blocks
-- External Dictionary mode
+- External Dictionary API
+- C11 cli, async io and compression/decompression
 - Headers more compact (warning : breaks format compatibility !)
   * Use previous block statistics
   * Pre-defined starting statistics for very small blocks (~4KB)
-- Decompression mode with intermediate memory => faster ?
-  * Required anyway for multithreading
 - Multi threaded compression (separate search / entropy)
 - Multi threaded decompression
 - Optimize ZSTD_compressBound()
 - Provide API to reach Block compression/decompression level, bypassing Frame level
   * Useful for applications which handle their own format
-- Addressing mode : 
-  * Straight : Done
-  * Dictionary : Ongoing
-    + Decoder : can access "ext Dict" (not just "prefix")
-  * Modulo 2^n : To be evaluated (only interesting if faster than dictionary, and without side effects)
-- New frame format (note : breaking change !)
-  * Selectable block size
-  * Provide regenerated size in header for allocation purpose (https://github.com/Cyan4973/zstd/issues/17)
-- Document format (block format & frame format)
-- Streaming interface
 - Dictionary builder
+- Frame format evolutions : 
+  * Provide regenerated size in header for allocation purpose (#17)
+  * Selectable block size
+- Document format (block format & frame format)
 
 ### Secondary objectives : 
 - Automatically detects `*.zst` files for decompression
@@ -46,3 +39,5 @@ Todo list, in approximate priority order :
 - Xp : single forward stream, for inplace decompression ?
   * Break format compatibility (or add one ?)
 - Check predictability of literal at match+1 (==olo?)
+- Addressing mode : 
+  * Modulo 2^n : To be evaluated (only interesting if faster than dictionary, and without side effects)

@@ -1,6 +1,5 @@
 Todo list, in approximate priority order : 
 
-- WORKPLACE should have dynamic size, for small blocks
 - External Dictionary API
 - C11 cli, async io and compression/decompression
 - Headers more compact (warning : breaks format compatibility !)

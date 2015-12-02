@@ -24,10 +24,8 @@ Todo list, in approximate priority order :
   * allows linking to multiple language versions (like lz4 google code homepage)
   * and user list
 - Zhuff homepage should link to zstd and say it is now deprecated
-- Graphics within readme ?
 - Packaging : include fse source directly within zstd source file ?
   * beware linking errors if then both fse & zstd are present in the user program (namespace issue)
-- Memory access routines & types : separated into their own MEM package ?
 
 #### Research
 - FSE : reconsider storing data into starting state value

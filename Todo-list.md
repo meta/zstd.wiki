@@ -32,6 +32,7 @@ Todo list, in approximate priority order :
 #### Research
 - FSE : reconsider storing data into starting state value
 - Consider a stronger compression scheme for literals
+  * but fast enough
 - Check "inline literals" (within same stream as sequences)
   * Expectation : slower, because of branches
   * Requires to track multiple streams (Huff0 speed design)

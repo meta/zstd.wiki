@@ -2,6 +2,7 @@ Todo list, in approximate priority order :
 
 - External Dictionary API
 - C11 cli, async io and compression/decompression
+- fast modes (negative clevels)
 - Headers more compact (warning : breaks format compatibility !)
   * Use previous block statistics
   * Pre-defined starting statistics for very small blocks (~4KB)

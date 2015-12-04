@@ -4,6 +4,7 @@ Todo list, in approximate priority order :
 - C11 cli, async io and compression/decompression
 - fast modes (negative clevels)
 - compress / decompress multiple files
+- increase maxBits in 64-bits mode (warning : impact on frame header)
 - Headers more compact (warning : breaks format compatibility !)
   * Use previous block statistics
   * Pre-defined starting statistics for very small blocks (~4KB)

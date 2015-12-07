@@ -34,6 +34,7 @@ Todo list, in approximate priority order :
   * beware linking errors if then both fse & zstd are present in the user program (namespace issue)
 
 #### Research
+- Review / optimize code lengths
 - FSE : reconsider storing data into starting state value
 - Consider a stronger compression scheme for literals
   * but fast enough

@@ -1,6 +1,5 @@
 Todo list, in approximate priority order : 
 
-- Separate zstd tests into "fast" and "long" parts
 - External Dictionary API
   + Bufferless mode completed.
   + Accessible from command line

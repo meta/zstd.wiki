@@ -3,6 +3,7 @@ Todo list, in approximate priority order :
 - External Dictionary API
   + Bufferless mode completed. Need buffered version ?
 - compress / decompress multiple files
+- external dictionary from command line
 - C11 cli, async io and compression/decompression
 - automated CI tests on different CPU target using Qemu
 - fast modes (negative clevels)

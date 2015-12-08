@@ -1,8 +1,8 @@
 Todo list, in approximate priority order : 
 
 - External Dictionary API
-  + Bufferless mode completed.
-  + Accessible from command line
+  + Bufferless mode completed
+  + Accessible from command line (requires zbuff mode)
 - compress / decompress multiple files
 - C11 cli, async io and compression/decompression
 - automated CI tests on different CPU target using Qemu

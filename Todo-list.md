@@ -1,9 +1,10 @@
 Todo list, in approximate priority order : 
 
+- Separate zstd tests into "fast" and "long" parts
 - External Dictionary API
-  + Bufferless mode completed. Need buffered version ?
+  + Bufferless mode completed.
+  + Accessible from command line
 - compress / decompress multiple files
-- external dictionary from command line
 - C11 cli, async io and compression/decompression
 - automated CI tests on different CPU target using Qemu
 - fast modes (negative clevels)

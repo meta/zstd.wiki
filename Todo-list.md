@@ -32,10 +32,11 @@ Todo list, in approximate priority order :
   * allows linking to multiple language versions (like lz4 google code homepage)
   * and user list
 - Zhuff homepage should link to zstd and say it is now deprecated
-- Packaging : include fse source directly within zstd source file ?
-  * beware linking errors if then both fse & zstd are present in the user program (namespace issue)
+- Windows installer
 
 #### Research
+- fse / huff0 without external symbols
+  + include *.c directly ?
 - Review / optimize code lengths
 - FSE : reconsider storing data into starting state value
 - Consider a stronger compression scheme for literals

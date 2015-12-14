@@ -30,6 +30,7 @@ Todo list, in approximate priority order :
   * allows linking to multiple language versions (like lz4 google code homepage)
   * and user list
 - Zhuff homepage should link to zstd and say it is now deprecated
+- Bench for multiple files, as a one-block per file
 - Windows installer
 
 #### Research

@@ -4,6 +4,7 @@ Todo list, in approximate priority order :
 - C11 cli, async io and compression/decompression
 - automated CI tests on different CPU target using Qemu
   + heterogeneous compress / decompress tests (cross-platform compatibility)
+- tame DCtx size (heapmode ?)
 - fast modes (negative clevels)
   - raw literals mode ?
 - increase maxBits in 64-bits mode (warning : impact on frame header)

@@ -39,6 +39,7 @@ Todo list, in approximate priority order :
 #### Research
 - fse / huff0 without external symbols
   + include *.c directly ?
+- Repcode at 2 bytes ? minmatch 3 bytes ?
 - Review / optimize code lengths
 - FSE : reconsider storing data into starting state value
 - Consider a stronger compression scheme for literals

@@ -1,8 +1,7 @@
 Todo list, in approximate priority order : 
 
 - improved dictionary API
-  + dictionary == lots of small blocks
-  + init a start state, re-use for each block, compression/decompression as a single function call
+  + init a start state, re-use for each block
 - compress / decompress multiple files
 - C11 cli, async io and compression/decompression
 - automated CI tests on different CPU target using Qemu

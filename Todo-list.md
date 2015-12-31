@@ -2,7 +2,6 @@ Todo list, in approximate priority order :
 
 - improved dictionary API
   + init a start state, re-use for each block
-- compress / decompress multiple files
 - C11 cli, async io and compression/decompression
 - automated CI tests on different CPU target using Qemu
   + heterogeneous compress / decompress tests (cross-platform compatibility)
@@ -26,6 +25,7 @@ Todo list, in approximate priority order :
 
 ### Secondary objectives : 
 - Automatically detects `*.zst` files for decompression
+- Sparse FS support
 - Zstd Homepage : www.zstd.net
   * on fastcompression
   * linked from, and to, github homepage

@@ -5,7 +5,6 @@ Todo list, in approximate priority order :
 - C11 cli, async io and compression/decompression
 - automated CI tests on different CPU target using Qemu
   + heterogeneous compress / decompress tests (cross-platform compatibility)
-- tame DCtx size (heapmode ?)
 - fast modes (negative clevels)
   - raw literals mode ?
 - increase maxBits in 64-bits mode (warning : impact on frame header)
@@ -26,6 +25,7 @@ Todo list, in approximate priority order :
 ### Secondary objectives : 
 - Automatically detects `*.zst` files for decompression
 - Sparse FS support
+- external malloc/free (callback interface)
 - Zstd Homepage : www.zstd.net
   * on fastcompression
   * linked from, and to, github homepage
@@ -39,7 +39,7 @@ Todo list, in approximate priority order :
 - fse / huff0 without external symbols
   + include *.c directly ?
 - Repcode at 2 bytes ? minmatch 3 bytes ?
-- Review / optimize code lengths
+- Review & optimize length codes
 - FSE : reconsider storing data into starting state value
 - Consider a stronger compression scheme for literals
   * but fast enough

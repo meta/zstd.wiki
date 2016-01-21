@@ -13,8 +13,6 @@ Todo list, in approximate priority order :
 - Multi threaded compression (separate search / entropy)
 - Multi threaded decompression
 - Optimize ZSTD_compressBound()
-- Provide API to reach Block compression/decompression level, bypassing Frame level
-  * Useful for applications which handle their own format
 - Dictionary builder
 - Frame format evolutions : 
   * Provide regenerated size in header for allocation purpose (#17)

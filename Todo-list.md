@@ -28,8 +28,6 @@ Todo list, in approximate priority order :
   * linked from, and to, github homepage
   * allows linking to multiple language versions (like lz4 google code homepage)
   * and user list
-- Zhuff homepage should link to zstd and say it is now deprecated
-- Bench for multiple files, as a one-block per file
 - Windows installer
 
 #### Research
@@ -45,6 +43,4 @@ Todo list, in approximate priority order :
   * Requires to track multiple streams (Huff0 speed design)
 - Xp : single forward stream, for inplace decompression ?
   * Break format compatibility (or add one ?)
-- Check predictability of literal at match+1 (==olo?)
-- Addressing mode : 
-  * Modulo 2^n : To be evaluated (only interesting if faster than dictionary, and without side effects)
+- Check predictability of literal at match+1

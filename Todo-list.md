@@ -9,7 +9,7 @@ Todo list, in approximate priority order :
 - Headers more compact (warning : breaks format compatibility !)
   * Use previous block statistics
   * Pre-defined starting statistics for very small blocks (~4KB)
-- Multi threaded compression (separate search / entropy)
+- Multi threaded compression
 - Multi threaded decompression
 - Optimize ZSTD_compressBound()
 - Dictionary builder

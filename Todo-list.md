@@ -23,8 +23,6 @@ Todo list, in approximate priority order :
 - Sparse FS support
 - external malloc/free (callback interface)
 - Zstd Homepage : www.zstd.net
-  * on fastcompression
-  * linked from, and to, github homepage
   * allows linking to multiple language versions (like lz4 google code homepage)
   * and user list
 - Windows installer

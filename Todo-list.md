@@ -33,6 +33,7 @@ Todo list, in approximate priority order :
 - Repcode at 2 bytes ? minmatch 3 bytes ?
 - Review & optimize length codes
 - FSE : reconsider storing data into starting state value
+  + Special case : ABBBBB....
 - Consider a stronger compression scheme for literals
   * but fast enough
 - Uncoupling literals & sequence blocks

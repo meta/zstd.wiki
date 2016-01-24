@@ -35,6 +35,10 @@ Todo list, in approximate priority order :
 - FSE : reconsider storing data into starting state value
 - Consider a stronger compression scheme for literals
   * but fast enough
+- Uncoupling literals & sequence blocks
+- offset : model last bits for nice power of 2 distances ?
+  + 2 vs 3
+  + 4 vs 567, etc.
 - Check "inline literals" (within same stream as sequences)
   * Expectation : slower, because of branches
   * Requires to track multiple streams (Huff0 speed design)

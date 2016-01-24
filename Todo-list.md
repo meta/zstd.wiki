@@ -15,7 +15,7 @@ Todo list, in approximate priority order :
 - Dictionary builder
 - Frame format evolutions : 
   * Provide regenerated size in header for allocation purpose (#17)
-  * Selectable block size
+  * Selectable block size (?)
 - Document format (block format & frame format)
 
 ### Secondary objectives : 

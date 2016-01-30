@@ -34,12 +34,15 @@ Todo list, in approximate priority order :
 - Review & optimize length codes
 - FSE : reconsider storing data into starting state value
   + Special case : ABBBBB....
+- Consider single-symbol huff0 decoder for prepared tables
+  + if used only once
+  + but impact on decoding function (currently hardwired to 1x4)
 - Consider a stronger compression scheme for literals
-  * but fast enough
+  + but fast enough
 - Uncoupling literals & sequence blocks
 - offset : model last bits for nice power of 2 distances ?
   + 2 vs 3
-  + 4 vs 567, etc.
+  + 4 vs 5.6.7, etc.
 - Check "inline literals" (within same stream as sequences)
   * Expectation : slower, because of branches
   * Requires to track multiple streams (Huff0 speed design)

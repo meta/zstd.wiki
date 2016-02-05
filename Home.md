@@ -43,7 +43,8 @@ Compression Speed vs Ratio | Decompression Speed
 The above chart is applicable to large files or large streams scenarios (200 MB in this case).
 Small data (< 64 KB) come with different perspectives.
 The smaller the amount of data to compress, the more difficult it is to achieve any significant compression.
-On reaching the 1 KB region, it's almost impossible to compress anything.
+On reaching the 1 KB region, it becomes almost impossible to compress anything.
+This problem is common to all compression algorithms, and throwing CPU power at it achieves no significant gains.
 
 The reason is, compression algorithms learn from past data how to compress future data.
 But at the beginning of a new file, there is no "past" to build upon.

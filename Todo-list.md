@@ -1,8 +1,12 @@
 Todo list, in approximate priority order : 
 
-- C11 cli, async io and compression/decompression
+- dictBuilder : accept directory as input
 - automated CI tests on different CPU target using Qemu
-  + heterogeneous compress / decompress tests (cross-platform compatibility)
+  + arm ok, but powerpc apparently unsupported
+- Frame format evolutions : 
+  * Provide regenerated size in header for allocation purpose (#17)
+  * Selectable block size (?)
+- C11 cli, async io and compression/decompression
 - fast modes (negative clevels)
   - raw literals mode ?
 - increase maxBits in 64-bits mode (warning : impact on frame header)
@@ -12,10 +16,6 @@ Todo list, in approximate priority order :
 - Multi threaded compression
 - Multi threaded decompression
 - Optimize ZSTD_compressBound()
-- Dictionary builder
-- Frame format evolutions : 
-  * Provide regenerated size in header for allocation purpose (#17)
-  * Selectable block size (?)
 - Document format (block format & frame format)
 
 ### Secondary objectives : 

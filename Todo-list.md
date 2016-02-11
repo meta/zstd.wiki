@@ -28,8 +28,8 @@ Todo list, in approximate priority order :
 - Windows installer
 
 #### Research
-- fse / huff0 without external symbols
-  + include *.c directly ?
+- remove fse / huff0 symbols from public list
+  + include code directly
 - Repcode at 2 bytes ? minmatch 3 bytes ?
 - Review & optimize length codes
 - FSE : reconsider storing data into starting state value

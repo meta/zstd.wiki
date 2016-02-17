@@ -1,7 +1,7 @@
 zstd - library files
 ================================
 
-The __lib__ directory contains several files, but depending on target use, they are not all necessary.
+The __lib__ directory contains several files, but depending on target use case, some of them may not be necessary.
 
 #### Minimal library files
 
@@ -26,7 +26,7 @@ The __lib__ directory contains several files, but depending on target use, they 
 - zstd.h
 - zstd_static.h
 
-##### Buffered streaming
+#### Buffered streaming
 
 This complementary API makes streaming integration easier.
 It is used by `zstd` command line utility :
@@ -35,7 +35,7 @@ It is used by `zstd` command line utility :
 - zbuff.h
 - zbuff_static.h
 
-##### Dictionary builder
+#### Dictionary builder
 
 To create dictionaries from training sets :
 
@@ -43,7 +43,7 @@ To create dictionaries from training sets :
 - zdict.h
 - zdict_static.h
 
-##### Miscellaneous
+#### Miscellaneous
 
 The other files are not source code. There are :
 

@@ -13,6 +13,7 @@ The __lib__ directory contains several files, but depending on target use case, 
 
 ##### zstd core compression
 
+- [bitstream.h](bitstream.h)
 - fse.c
 - fse.h
 - fse_static.h
@@ -39,6 +40,8 @@ It is used by `zstd` command line utility :
 
 To create dictionaries from training sets :
 
+- divsufsort.c
+- divsufsort.h
 - zdict.c
 - zdict.h
 - zdict_static.h

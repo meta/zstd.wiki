@@ -13,7 +13,7 @@ Todo list, in approximate priority order :
 ### Secondary objectives : 
 - Automatically detects `*.zst` files for decompression (?)
 - Zstd Homepage : www.zstd.net
-  * allows linking to multiple language versions (like lz4 google code homepage)
+  * allows linking to multiple language versions (like lz4)
   * and user list
 - Windows installer
 

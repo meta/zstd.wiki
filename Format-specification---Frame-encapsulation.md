@@ -281,10 +281,10 @@ There are 4 block types :
   Decompressed size is unknown,
   but its maximum possible value is guaranteed (see later)
 - Raw : this is an uncompressed block.
-  "block size" is both the compressed size and size to regenerate.
+  "block size" is the number of bytes to read and copy.
 - RLE : this is a single byte, repeated N times.
   In which case, the size of the "compressed" block is always 1,
-  and the "block size" is the size of regenerate.
+  and the "block size" is the size to regenerate.
 - EndMark : this is not a block. Signal the end of the frame.
   The rest of the field may be optionally filled by a checksum
   (see frame checksum).

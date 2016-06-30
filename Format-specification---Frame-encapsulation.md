@@ -89,7 +89,7 @@ __Content Checksum__
 
 Content Checksum verify that the full content has been decoded correctly.
 The content checksum is the result
-of [xxh64() hash function](https://github.com/Cyan4973/xxHash)
+of [xxh64() hash function](https://www.xxHash.com)
 digesting the original (decoded) data as input, and a seed of zero.
 Bits from 11 to 32 (included) are extracted to form the 22 bits checksum
 stored into the last block header.
@@ -230,7 +230,7 @@ Format is Little endian.
 
 When field size is 1, 4 or 8 bytes, the value is read directly.
 When field size is 2, an offset of 256 is added.
-It's possible to represent a size of `18` using the 8-bytes variant.
+It's possible to represent a small size of `18` using the 8-bytes variant.
 A size of `0` means `data size is unknown`.
 In which case, the `WD` byte will be the only hint
 to determine memory allocation.
@@ -238,6 +238,20 @@ to determine memory allocation.
 In order to preserve decoder from unreasonable memory requirement,
 a decoder can refuse a compressed frame
 which requests a memory size beyond decoder's authorized range.
+
+__Dictionary ID__
+
+This is a variable size field, which contains a single ID.
+It checks if the correct dictionary is used for decoding.
+Note that this field is optional. If it's not present,
+it's up to the caller to make sure it uses the correct dictionary.
+
+Field size depends on __Dictionary ID flag__.
+1 byte can represent an ID 0-255.
+2 bytes can represent an ID 0-65535.
+4 bytes can represent an ID 0-(2^32-1).
+
+It's possible to represent a small ID (for example `13`) with a large 4-bytes dictionary ID, losing some efficiency in the process.
 
 
 Data Blocks

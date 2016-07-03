@@ -507,9 +507,9 @@ This power of 2 gives `maxBits`, the depth of the current tree.
 __Example__ :
 Let's presume the following huffman tree must be described :
 
-|  Value | 0 | 1 | 2 | 3 | 4 | 5 |
-| ------ | - | - | - | - | - | - |
-| nbBits | 1 | 2 | 3 | 0 | 4 | 4 |
+|  Value |   0 |   1 |   2 |   3 |   4 |   5 |
+| ------ | --- | --- | --- | --- | --- | --- |
+| nbBits |   1 |   2 |   3 |   0 |   4 |   4 |
 
 The tree depth is 4, since its smallest element uses 4 bits.
 Value `5` will not be listed, nor will values above `5`.

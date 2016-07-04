@@ -892,11 +892,11 @@ The content to decode depends on their respective compression mode :
 - RLE : 1 byte. This is the only code to use across the whole compressed block.
 - FSE : A distribution table is present.
 
-##### FSE distribution table compressed format
+##### FSE distribution table : condensed format
 
-An FSE distribution table describes all symbols
+An FSE distribution table describes the probabilities of all symbols
 from `0` to the last present one (included)
-giving their probabilities normalized on a 2^AccuracyLog scale.
+on a normalized scale of `2^AccuracyLog` .
 
 It's a bitstream which is read forward, in little-endian fashion.
 It's not necessary to know its exact size,
@@ -921,11 +921,11 @@ It depends on :
   Therefore, it must read `log2sup(156) == 8` bits.
 
 - Value decoded : small values use 1 less bit :
-  __example__
+  __example__ :
   Presuming values from 0 to 156 (included) are possible,
   255-156 = 99 values are remaining in an 8-bits field.
   They are used this way :
-  The first 99 values (hence from 0 to 98) only use 7 bits,
+  first 99 values (hence from 0 to 98) use only 7 bits,
   values from 99 to 156 use 8 bits.
   This is achieved through this scheme :
 
@@ -938,10 +938,10 @@ It depends on :
 
 Symbols probabilities are read one by one, in order.
 
-Probability is derived from Value decoded with this formulae :
+Probability is obtained from Value decoded with this formulae :
 `Proba = value - 1;`
 
-It means that `0` become negative, to `-1`.
+It means `0` becomes negative, to `-1`.
 `-1` is a special probability, which means `less than 1`.
 Its effect on distribution table is described in a later paragraph.
 For the purpose of calculating cumulated distribution, it counts as one.
@@ -954,6 +954,8 @@ so any remaining bit within the last byte is just unused.
 
 If the last symbol makes cumulated total go above `2^AccuracyLog`,
 distribution is considered corrupted.
+
+##### FSE decoding : from normalized distribution to decoding tables
 
 
 

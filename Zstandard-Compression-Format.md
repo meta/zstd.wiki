@@ -896,7 +896,7 @@ The content to decode depends on their respective compression mode :
 
 An FSE distribution table describes the probabilities of all symbols
 from `0` to the last present one (included)
-on a normalized scale of `2^AccuracyLog` .
+on a normalized scale of `1 << AccuracyLog` .
 
 It's a bitstream which is read forward, in little-endian fashion.
 It's not necessary to know its exact size,
@@ -952,7 +952,7 @@ This repeat flag tells how many probabilities of zeroes follow the current one.
 It provides a number ranging from 0 to 3.
 If it is a 3, another 2-bits repeat flag follows, and so on.
 
-When last symbol reaches cumulated total of `2^AccuracyLog`,
+When last symbol reaches cumulated total of `1 << AccuracyLog`,
 decoding is complete.
 Then the decoder can tell how many bytes were used in this process,
 and how many symbols are present.
@@ -960,14 +960,107 @@ and how many symbols are present.
 The bitstream consumes a round number of bytes.
 Any remaining bit within the last byte is just unused.
 
-If the last symbol makes cumulated total go above `2^AccuracyLog`,
+If the last symbol makes cumulated total go above `1 << AccuracyLog`,
 distribution is considered corrupted.
 
 ##### FSE decoding : from normalized distribution to decoding tables
 
+The distribution of normalized probabilities is enough
+to create a unique decoding table.
+
+It follows the following build rule :
+
+The table has a size of `tableSize = 1 << AccuracyLog;`.
+Each cell describes the symbol decoded,
+and instructions to get the next state.
+
+Symbols are scanned in their natural order for `less than 1` probabilities.
+Symbols with this probability are being attributed a single cell,
+starting from the end of the table.
+These symbols define a full state reset, reading `AccuracyLog` bits.
+
+All remaining symbols are sorted in their natural order.
+Starting from symbol `0` and table position `0`,
+each symbol gets attributed as many cells as its probability.
+Cell allocation is spreaded, not linear :
+each successor position follow this rule :
+
+`position += (tableSize>>1) + (tableSize>>3) + 3);
+position &= tableSize-1;`
+
+A position is skipped if already occupied,
+typically by a "less than 1" probability symbol.
+
+The result is a list of state values.
+Each state will decode the current symbol.
+
+To get the Number of bits and baseline required for next state,
+it's first necessary to sort all states in their natural order.
+The lower states will need 1 bit more than higher ones.
+
+__Example__ :
+Presuming a symbol has a probability of 5.
+It receives 5 state values.
+
+Next power of 2 is 8.
+Space of probabilities is divided into 8 equal parts.
+Presuming the AccuracyLog is 7, it defines 128 states.
+Divided by 8, each share is 16 large.
+
+In order to reach 8, 3 lowest states will count "double",
+taking shares twice larger,
+requiring one more bit in the process.
+
+Numbering start from higher states using less bits.
+
+| state order |   0   |   1   |    2   |   3  |   4   |
+| ----------- | ----- | ----- | ------ | ---- | ----- |
+| width       |  32   |  32   |   32   |  16  |  16   |
+| nb Bits     |   5   |   5   |    5   |   4  |   4   |
+| range nb    |   2   |   4   |    6   |   0  |   1   |
+| baseline    |  32   |  64   |   96   |   0  |  16   |
+| range       | 32-63 | 64-95 | 96-127 | 0-15 | 16-31 |
+
+Next state is determined from current state
+by reading the required number of bits, adding the specified baseline.
 
 
 #### Bitstream
+
+All sequences are stored in a single bitstream, read _backward_.
+It is therefore necessary to know the bitstream size,
+which is deducted from compressed block size.
+
+The exact last bit of the stream is followed by a set-bit-flag.
+The highest bit of last byte is this flag.
+It does not belong to the useful part of the bitstream.
+Therefore, last byte has 0-7 useful bits.
+Note that it also means that last byte cannot be `0`.
+
+##### Starting states
+
+The bitstream starts with initial state values,
+each using the required number of bits in their respective _accuracy_,
+decoded previously from their normalized distribution.
+
+It starts by `Literal Length State`,
+followed by `Offset State`,
+and finally `Match Length State`.
+
+Reminder : always keep in mind that all values are read _backward_.
+
+##### Decoding a sequence
+
+A state gives a code.
+A code provides a baseline and number of bits to add.
+See [Symbol Decoding](#symbols-decoding) section for details on each symbol.
+
+
+
+
+
+Dictionary Format
+-----------------
 
 
 

@@ -1053,10 +1053,10 @@ Reminder : always keep in mind that all values are read _backward_.
 
 A state gives a code.
 A code provides a baseline and number of bits to add.
-See [Symbol Decoding](#symbols-decoding) section for details on each symbol.
+See [Symbol Decoding] section for details on each symbol.
 
 
-
+[Symbol Decoding]:#symbols-decoding
 
 
 Dictionary Format

@@ -145,7 +145,7 @@ __FHD byte__ (Frame Header Descriptor)
 
 The first Header's byte is called the Frame Header Descriptor.
 It tells which other fields are present.
-Decoding this byte is enough to get the full size of the Frame Header.
+Decoding this byte is enough to tell the size of Frame Header.
 
 |  BitNb  |   7-6  |    5    |   4    |    3     |    2     |  1-0   |
 | ------- | ------ | ------- | ------ | -------- | -------- | ------ |
@@ -162,28 +162,28 @@ specifying if decompressed data size is provided within the header.
 | ------- | --- | --- | --- | --- |
 |FieldSize| 0-1 |  2  |  4  |  8  |
 
-Value 0 has a double meaning :
+Value 0 meaning depends on _single segment_ mode :
 it either means `0` (size not provided) _if_ the `WD` byte is present,
-or it means `1` byte (size <= 255 bytes).
+or `1` (frame content size <= 255 bytes) otherwise.
 
 __Single Segment__
 
 If this flag is set,
 data shall be regenerated within a single continuous memory segment.
+
 In which case, `WD` byte __is not present__,
 but `Frame Content Size` field necessarily is.
-
 As a consequence, the decoder must allocate a memory segment
 of size `>= Frame Content Size`.
 
 In order to preserve the decoder from unreasonable memory requirement,
-a decoder can refuse a compressed frame
+a decoder can reject a compressed frame
 which requests a memory size beyond decoder's authorized range.
 
 For broader compatibility, decoders are recommended to support
-memory sizes of 8 MB at least.
-However, this is merely a recommendation,
-and each decoder is free to support higher or lower limits,
+memory sizes of at least 8 MB.
+This is just a recommendation,
+as each decoder is free to support higher or lower limits,
 depending on local limitations.
 
 __Unused bit__
@@ -938,19 +938,27 @@ It depends on :
 
 Symbols probabilities are read one by one, in order.
 
-Probability is obtained from Value decoded with this formulae :
+Probability is obtained from Value decoded by following formulae :
 `Proba = value - 1;`
 
-It means `0` becomes negative, to `-1`.
+It means value `0` becomes negative probability `-1`.
 `-1` is a special probability, which means `less than 1`.
 Its effect on distribution table is described in a later paragraph.
 For the purpose of calculating cumulated distribution, it counts as one.
 
+When a symbol has a probability of `zero`,
+it is followed by a 2-bits repeat flag.
+This repeat flag tells how many probabilities of zeroes follow the current one.
+It provides a number ranging from 0 to 3.
+If it is a 3, another 2-bits repeat flag follows, and so on.
+
 When last symbol reaches cumulated total of `2^AccuracyLog`,
 decoding is complete.
-Then the decoder can tell how many bytes were used in this process.
-The bitstream always use a round number of bytes,
-so any remaining bit within the last byte is just unused.
+Then the decoder can tell how many bytes were used in this process,
+and how many symbols are present.
+
+The bitstream consumes a round number of bytes.
+Any remaining bit within the last byte is just unused.
 
 If the last symbol makes cumulated total go above `2^AccuracyLog`,
 distribution is considered corrupted.

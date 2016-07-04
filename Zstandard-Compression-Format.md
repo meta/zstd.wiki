@@ -99,7 +99,7 @@ __EndMark__
 The flow of blocks ends when the last block header brings an _end signal_ .
 This last block header may optionally host a __Content Checksum__ .
 
-__Content Checksum__
+##### __Content Checksum__
 
 Content Checksum verify that frame content has been regenrated correctly.
 The content checksum is the result

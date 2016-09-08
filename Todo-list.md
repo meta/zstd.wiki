@@ -1,6 +1,6 @@
 Todo list, in approximate priority order : 
 
-- C11 cli, async io and compression/decompression
+- async io using C11
 - fast modes (negative clevels)
   - raw literals mode ?
 - Optimize ZSTD_compressBound()

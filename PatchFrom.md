@@ -27,10 +27,10 @@ repos = {
     "llvm": {"url": "https://github.com/llvm/llvm-project", "dict-branch": "refs/tags/llvmorg-9.0.0", "src-branch": "refs/tags/llvmorg-9.0.1"}
 }
 ```
-[[images/patch-size-bsdiff-vs-zstd-19.png]]
 Patch from on level 19 (with chainLog=30 and targetLength=4kb) remains competitive with bsdiff when comparing patch sizes.
-[[images/speed-bsdiff-vs-zstd-19.png]]
+[[images/patch-size-bsdiff-vs-zstd-19.png]]
 And patch from greatly outperforms bsdiff in speed even on its slowest setting of level 19 boasting an average speedup of ~7X. Patch from is >200X faster on level 1 and >100X faster (shown below) on level 3 vs bsdiff while still delivering patch sizes less than 0.5% of the original file size.
-[[images/patch-size-bsdiff-vs-zstd-19-1.png]]
+[[images/speed-bsdiff-vs-zstd-19.png]]
+[[images/speed-bsdiff-vs-zstd-19-1.png]]
 
 And of course, there is no change to the fast zstd decompression speed.

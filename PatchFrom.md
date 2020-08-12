@@ -36,7 +36,7 @@ We compared `zstd` to `bsdiff`, a popular industry grade diff engine. Our test c
  
 ![speed-bsdiff-vs-zstd-19](https://raw.githubusercontent.com/wiki/facebook/zstd/images/speed-bsdiff-vs-zstd-19.png)
  
- ![speed-bsdiff-vs-zstd-19-1](https://raw.githubusercontent.com/wiki/facebook/zstd/images/speed-bsdiff-vs-zstd-19-1.png)
+![speed-bsdiff-vs-zstd-19-1](https://raw.githubusercontent.com/wiki/facebook/zstd/images/speed-bsdiff-vs-zstd-19-1.png)
 
 And of course, there is no change to the fast zstd decompression speed.
 

@@ -49,3 +49,12 @@ In our new benchmarks comparing the three, we looked at three metrics: patch siz
 The full benchmark with reproduction details can be found [here](https://docs.google.com/spreadsheets/d/1vNtE9zsk_eoa2-C74SNT35XsQdCzw308CCCL57XLJMQ/edit?usp=sharing) and the highlights are visualized below. 
 Our general takeaway is this: 
 all three tools are excellent diff engines with clear advantages (especially in speed) over the popular bsdiff. Patch sizes for both binary and text data produced by all three are pretty comparable with Xdelta underperforming Zstd and SmartVersion only slightly [1]. For patch creation speed, Xdelta is the clear winner for text data and Zstd is the clear winner for binary data [2]. And for Patch Extraction Speed (ie. decompression), Zstd is fastest in all scenarios [3]. 
+
+[1] 
+![Patch Size _ Default Parameters](https://user-images.githubusercontent.com/750081/90076633-16ec5600-dcb5-11ea-9050-070fdaa60e65.png)
+
+[2] 
+![Patch Creation Speed (MB_s) _ Default Parameters](https://user-images.githubusercontent.com/750081/90076664-31263400-dcb5-11ea-913d-34131d19a1cd.png)
+
+[3] 
+![Patch Extraction Speed (MB_s) _ Default Parameters](https://user-images.githubusercontent.com/750081/90076682-3f745000-dcb5-11ea-8495-9605e231bc7d.png)

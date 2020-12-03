@@ -14,7 +14,7 @@ zstd -d --patch-from=<oldfile> <patchfile> -o <newfile>`
 ```
 
 Benchmarks:
-We compared `zstd` to `bsdiff`, a popular industry grade diff engine. Our test corpus were tarballs of different versions of source code from popular GitHub repositories. Specifically:
+We compared `zstd` to `bsdiff`, a popular industry grade diff engine. Our test corpus were tarballs of different versions of source code from popular repositories. Specifically:
 
 ```
 `repos = {
@@ -23,19 +23,34 @@ We compared `zstd` to `bsdiff`, a popular industry grade diff engine. Our test c
     # ~273mb (medium file)
     "wordpress": {"url": "https://github.com/WordPress/WordPress", "dict-branch": "refs/tags/5.3.1", "src-branch": "refs/tags/5.3.2"},
     # ~1.66gb (large file)
-    "llvm": {"url": "https://github.com/llvm/llvm-project", "dict-branch": "refs/tags/llvmorg-9.0.0", "src-branch": "refs/tags/llvmorg-9.0.1"}
+    "llvm": {"url": "https://github.com/llvm/llvm-project", "dict-branch": "refs/tags/llvmorg-9.0.0", "src-branch": "refs/tags/llvmorg-9.0.1"},
+    # ~1gb (large file)
+    "linux kernel tarball": {"url": "https://www.kernel.org/", "dict-branch": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/?h=v5.9-rc7", "src-branch": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/?h=v5.8"},
+    "linux kernel tarball (larger patch)": {"url": "https://www.kernel.org/", "dict-branch": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/?h=v5.9-rc7", "src-branch": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/?h=v4.4.238"},
+
 }`
 ```
 
+#### Starting with improvements introduced in `zstd 1.4.7`, `--patch-from` on level 19 is comparable with `bsdiff`
 
-`--patch-from` on level 19 (with chainLog=30 and targetLength=4kb) is comparable with `bsdiff` when comparing patch sizes.
-![patch-size-bsdiff-vs-zstd-19](https://raw.githubusercontent.com/wiki/facebook/zstd/images/patch-size-bsdiff-vs-zstd-19.png)
+In terms of patch size, `level 19 --patch-from` and `bsdiff` are comparable, though `--patch-from` wins out particularly on larger patches.
 
+<img src="https://i.imgur.com/po7z9X3.png" width="600" height="400">
+<img src="https://i.imgur.com/MiODrNO.png" width="600" height="400">
 
- `--patch-from` greatly outperforms `bsdiff` in speed even on its slowest setting of level 19 boasting an average speedup of ~7X. `--patch-from` is >200X faster on level 1 and >100X faster (shown below) on level 3 vs `bsdiff` while still delivering patch sizes less than 0.5% of the original file size.
- 
-![speed-bsdiff-vs-zstd-19](https://raw.githubusercontent.com/wiki/facebook/zstd/images/speed-bsdiff-vs-zstd-19.png)
- 
+In terms of speed, `level 19 --patch-from` greatly outperforms `bsdiff`.
+
+<img src="https://i.imgur.com/669adwM.png" width="600" height="400">
+<img src="https://i.imgur.com/PinulYu.png" width="600" height="400">
+
+In terms of memory footprint, `level 19 --patch-from` also significantly outperforms `bsdiff`.
+
+<img src="https://i.imgur.com/UqBiScu.png" width="600" height="400">
+<img src="https://i.imgur.com/y6KN7hz.png" width="600" height="400">
+
+#### The remainder of the benchmarks were conducted on `zstd 1.4.6`
+#### `--patch-from` at level 1 and 3 is _significantly_ faster (>200X faster on level 1 and >100X faster on level 3) vs `bsdiff`
+
 ![speed-bsdiff-vs-zstd-19-1](https://raw.githubusercontent.com/wiki/facebook/zstd/images/speed-bsdiff-vs-zstd-19-1.png)
 
 And of course, there is no change to the fast zstd decompression speed.

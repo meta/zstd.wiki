@@ -48,7 +48,7 @@ In terms of memory footprint, `level 19 --patch-from` also significantly outperf
 <img src="https://i.imgur.com/UqBiScu.png" width="600" height="400">
 <img src="https://i.imgur.com/y6KN7hz.png" width="600" height="400">
 
-#### The remainder of the benchmarks were conducted on `zstd 1.4.6`
+#### The remainder of the benchmarks (primarily focusing on faster compression levels) were conducted on `zstd 1.4.6`
 #### `--patch-from` at level 1 and 3 is _significantly_ faster (>200X faster on level 1 and >100X faster on level 3) vs `bsdiff`
 
 ![speed-bsdiff-vs-zstd-19-1](https://raw.githubusercontent.com/wiki/facebook/zstd/images/speed-bsdiff-vs-zstd-19-1.png)

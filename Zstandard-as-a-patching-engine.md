@@ -6,18 +6,18 @@ Zstandard CLI is introducing a new command line option `--patch-from`, which lev
 Example usage:
 
 ```
-`# create the patch
+# create the patch
 zstd --patch-from=<oldfile> <newfile> -o <patchfile>
 
 # apply the patch
-zstd -d --patch-from=<oldfile> <patchfile> -o <newfile>`
+zstd -d --patch-from=<oldfile> <patchfile> -o <newfile>
 ```
 
 Benchmarks:
 We compared `zstd` to `bsdiff`, a popular industry grade diff engine. Our test corpus were tarballs of different versions of source code from popular repositories. Specifically:
 
 ```
-`repos = {
+repos = {
     # ~31mb (small file)
     "zstd": {"url": "https://github.com/facebook/zstd", "dict-branch": "refs/tags/v1.4.2", "src-branch": "refs/tags/v1.4.3"},
     # ~273mb (medium file)
@@ -28,7 +28,7 @@ We compared `zstd` to `bsdiff`, a popular industry grade diff engine. Our test c
     "linux kernel tarball": {"url": "https://www.kernel.org/", "dict-branch": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/?h=v5.9-rc7", "src-branch": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/?h=v5.8"},
     "linux kernel tarball (larger patch)": {"url": "https://www.kernel.org/", "dict-branch": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/?h=v5.9-rc7", "src-branch": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/?h=v4.4.238"},
 
-}`
+}
 ```
 
 #### Starting with improvements introduced in `zstd 1.4.7`, `--patch-from` on level 19 is comparable with `bsdiff`

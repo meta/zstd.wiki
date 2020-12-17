@@ -73,3 +73,9 @@ all three tools are excellent diff engines with clear advantages (especially in 
 
 [3] 
 ![Patch Extraction Speed (MB_s) _ Default Parameters](https://user-images.githubusercontent.com/750081/90076682-3f745000-dcb5-11ea-8495-9605e231bc7d.png)
+
+---------------------------
+
+Improvements of `--patch-from` compression ratio from `v1.4.5` to [`v1.4.7`](https://github.com/facebook/zstd/releases/tag/v1.4.7) : 
+
+![long_v145_v147](https://user-images.githubusercontent.com/750081/102455532-a05dbd00-3ff4-11eb-9abf-f997d6958f11.png)

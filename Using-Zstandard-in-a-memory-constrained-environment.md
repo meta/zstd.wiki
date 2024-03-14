@@ -42,3 +42,55 @@ This parameter allows the decoder to limit the `Block_Maximum_Size` independentl
 For example, in a streaming compression use case where one client is receiving compressed data from many servers, one might choose a `Window_Size = 128 KB` to balance compression ratio and memory usage. However, the decoder will still need 512 KB of memory usage. If `ZSTD_d_maxBlockSize` is set to 4KB, maybe because packets are expected to be less than 4KB, then the memory usage shrinks dramatically to 140 KB.
 
 Setting this parameter means that you are explicitly rejecting valid Zstandard frames, so you must coordinate with the compressor. The compressor must also set `ZSTD_c_maxBlockSize` to a value no greater than the value of `ZSTD_d_maxBlockSize`. Otherwise the compressor will almost certainly generate blocks that are larger than the maximum block size, and the decompressor will reject the frame.
+
+## Compression
+
+### Single-shot
+
+All of Zstd's memory usage in single-shot mode is adjusted to the size of the data being compressed. The `hashLog` and `chainLog` are capped to the next power of 2 larger than the source size. If the source is smaller than `128 KB` then some internal work buffers are also shrunk proportionally.
+
+#### `ZSTD_c_compressionLevel`
+
+First and foremost, higher compression levels will typically use more memory, as they map to advanced parameters that need larger tables. Generally, when tuning for memory usage, you should pick a target compression level and then tune advanced parameters to fine-tune the tradeoff if necessary. Picking a target compression level also gives you a benchmark for speed and compression ratio, so as you tune the advanced parameters, you can make sure you aren't hurting speed or compression ratio too much.
+
+Generally, when optimizing for memory usage, you should stick to compression levels 3 and below, as they are optimized for working well with smaller memory budgets, because they intend their working memory to stay mostly in L2 cache.
+
+#### `ZSTD_c_hashLog`
+
+Zstd allocates `4 * (1 << hashLog)` bytes for hash tables. Shrinking this value will save memory, and likely increase compression speed, at the cost of compression ratio.
+
+#### `ZSTD_c_chainLog`
+
+Zstd allocates `4 * (1 << chainLog)` bytes for auxiliary tables. These tables are allocated and used for every strategy except `ZSTD_fast`, but the usage and meaning of the table changes between strategy. Shrinking this value will save memory, and likely increase compression speed, at the cost of compression ratio.
+
+#### `ZSTD_c_strategy`
+
+This parameter normally does not affect memory usage. It will have a large impact on speed, and what the match finder does with its memory changes. The strategies `ZSTD_greedy`, `ZSTD_lazy`, and `ZSTD_lazy2` use an additional `1 << hashLog` bytes. The strategies `ZSTD_btopt`, and `ZSTD_btultra` use additional memory.
+
+Generally, when optimizing for memory usage, you should use `ZSTD_fast`, or `ZSTD_dfast`. The "flagship" levels for these strategies are 1 and 3 respectively.
+
+#### `ZSTD_c_maxBlockSize`
+
+See the streaming section for more details, but Zstd allocates storage proportional to the maximum block size, which is `min(source size, 128KB)` for single-shot compression. It allocates approximately `4 * Block_Maximum_Size`. So shrinking this value can be significant if the `ZSTD_c_hashLog` and `ZSTD_c_chainLog` are small. Note that this can also hurt compression ratio and speed, as the fixed costs per block will become more significant.
+
+### Streaming
+
+All of the memory optimizations that apply to single-shot compression also apply to streaming. Additionally the `ZSTD_c_windowSize` and `ZSTD_c_maxBlockSize` can decrease the amount of memory the streaming compressor needs to store its history window, and compressed block buffer.
+
+#### `ZSTD_c_windowLog`
+
+Shrinking the window size will directly shrink Zstandard's streaming memory usage, but it will likely also hurt compression ratio, because it can't look as far in the past for matches. Enforcing smaller window sizes means the decompressor will allocate less memory during decompression of the frame. The decoder can enforce strict limits with `ZSTD_d_maxWindowLog`.
+
+#### `ZSTD_c_maxBlockSize`
+
+In addition to the benefits for single-shot compression, shrinking `ZSTD_c_maxBlockSize` will reduce the amount of buffer space the streaming compressor needs. The streaming compressor allocates `2 * Block_Maximum_Size` bytes of buffer space. If you know that all compressions set `ZSTD_c_maxBlockSize`, you can also reduce decompression memory usage with `ZSTD_d_maxBlockSize`. But be careful, because this means the decompressor will reject compressed frames that don't set the same `ZSTD_c_maxBlockSize`.
+
+#### `ZSTD_c_stableInBuffer`
+
+If the input buffer is guaranteed to never change & be available during the entire compression, this parameter can be set to reduce the allocated size by `Window_Size + Block_Maximum_Size`, and avoid memory copying. Make sure to read the documentation carefully.
+
+#### `ZSTD_c_stableOutBuffer`
+
+If the output buffer is guaranteed to never change, then this parameter can be set to reduce the allocated buffer size by `Block_Maximum_Size`, because Zstandard can write directly into the provided output buffer and avoid copying. Make sure to read the documentation carefully.
+
+Setting both `ZSTD_c_stableInBuffer` and `ZSTD_c_stableOutBuffer` makes the streaming API exactly equivalent to the single-shot function `ZSTD_compress2()`. 

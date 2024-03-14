@@ -3,12 +3,12 @@ This page discusses how to tune Zstandard in memory constrained environments. Ty
 
 # Querying memory usage
 
-To determine Zstandard's total memory usage for any Zstandard context object, including `ZSTD_CCtx`, `ZSTD_CStream`, `ZSTD_DCtx`, and `ZSTD_DStream`, you can use `ZSTD_sizeof_Object()`. E.g. `ZSTD_sizeof_CCtx(ZSTD_CCtx* cctx)`. You must call this function after you use the context object, because it reports the current memory usage.
+To determine Zstandard's total memory usage for any Zstandard context object, including `ZSTD_CCtx`, `ZSTD_CStream`, `ZSTD_DCtx`, and `ZSTD_DStream`, you can use `ZSTD_sizeof_Object()` (e.g. `ZSTD_sizeof_CCtx(ZSTD_CCtx* cctx)`). You must call this function after you use the context object, because it reports the current memory usage.
 
 ```c
 void doCompress(ZSTD_CCtx* cctx);
 
-void compressAndMesaureMemory(ZSTD_CCtx* cctx)
+void compressAndMeasureMemory(ZSTD_CCtx* cctx)
 {
   doCompress(cctx);
   fprintf(stderr, "Memory usage of ZSTD_CCtx is %zu\n", ZSTD_sizeof_CCtx(cctx));

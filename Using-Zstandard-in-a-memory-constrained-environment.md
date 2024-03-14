@@ -113,11 +113,13 @@ Now that we've set the `ZSTD_c_maxBlockSize`, we can also set `ZSTD_d_maxBlockSi
 
 Finally, we will select our compression level. The memory usage of every level is already bounded by shrinking the `ZSTD_c_windowLog`. We will select compression level 3, because in this case using more memory than level 1 was a worthwhile tradeoff. We left the `ZSTD_c_hashLog` and `ZSTD_c_chainLog` as-is, because the tradeoff of level 3 made sense.
 
+In this case we don't need to set `ZSTD_d_maxWindowLog`, because the producer is trusted to set the `ZSTD_c_windowLog` appropriately.
+
 | Parameter | Value |
 |---|---|
 | ZSTD_c_windowLog | 18 |
 | ZSTD_c_maxBlockSize | 11 |
-| ZSTD_d_maxBlockSize | 11 |
 | ZSTD_c_compressionLevel | 3 |
+| ZSTD_d_maxBlockSize | 11 |
 
 To measure the memory usage, you would start your streaming compression, and during or after the operation, query `ZSTD_sizeof_CCtx()` and `ZSTD_sizeof_DCtx()`. This tells you exactly how much memory Zstandard currently has allocated.
